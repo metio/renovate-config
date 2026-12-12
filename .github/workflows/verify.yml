@@ -32,7 +32,7 @@ jobs:
         run: npx --yes --package "renovate@$RENOVATE_VERSION" -- renovate-config-validator --strict default.json
   lint:
     name: Lint
-    uses: metio/ci/.github/workflows/lint.yml@ea51f93c544bfae83c8aaa180ea6c5ff2e8da2b3 # 2026.11.29225659
+    uses: metio/ci/.github/workflows/lint.yml@f4ff5769f3d4c96be8169e0baa2679d428f9aa3f # 2026.12.12130023
   verify:
     name: Verify
     needs: [validate, lint]
