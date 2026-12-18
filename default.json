@@ -105,10 +105,15 @@
       "groupName": "github actions"
     },
     {
-      "description": "Pin base-image digests (docker:pinDigests) but batch them into ONE weekly PR instead of one per upstream rebuild — trusted bases like distroless rebuild constantly, so per-rebuild PRs would be noise. The weekly window paces them; the 3-day soak is relaxed here because trusted-base digests don't get yanked, the cadence is the control.",
+      "description": "Pin base-image digests (docker:pinDigests) but batch container updates into ONE weekly PR instead of one per upstream rebuild — trusted bases like distroless rebuild constantly, so per-rebuild PRs would be noise.",
       "matchManagers": ["dockerfile", "docker-compose"],
       "groupName": "container base images",
-      "schedule": ["before 6am on monday"],
+      "schedule": ["before 6am on monday"]
+    },
+    {
+      "description": "Digest updates of base images (a rebuild of the same tag) skip the 3-day soak: rebuilt digests don't get yanked, and the weekly cadence above is the control. Version-tag bumps (patch, minor, major) keep the global soak, because a broken or compromised new tag is exactly what it exists to catch.",
+      "matchManagers": ["dockerfile", "docker-compose"],
+      "matchUpdateTypes": ["digest", "pinDigest"],
       "minimumReleaseAge": "0 days"
     },
     {
