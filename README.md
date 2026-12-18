@@ -54,8 +54,9 @@ platform-agnostic alternative that resolves through whatever platform Renovate i
 - **`docker:pinDigests`** — pins `FROM` base-image digests too. On its own this
   would churn hard (distroless/chainguard rebuild constantly), so the **container
   base images** group below collapses every base-image update into **one weekly
-  PR** (`schedule: before 6am on monday`, `minimumReleaseAge: "0 days"`) — the
-  weekly cadence is the control, not a per-rebuild PR.
+  PR** (`schedule: before 6am on monday`). Digest updates of the same tag skip the
+  soak (`minimumReleaseAge: "0 days"`), since the weekly cadence is their control;
+  version-tag bumps keep the 3-day soak like any third-party release.
 - **`schedule: ["before 6am on monday"]`** — third-party updates are raised once
   a week, so a burst of upstream releases becomes one round of PRs and CI runs
   instead of one per day. Security fixes and first-party metio artifacts keep

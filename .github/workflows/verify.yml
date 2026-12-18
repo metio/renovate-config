@@ -20,7 +20,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Set up Node
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: lts/*
       # default.json is a preset, not a standard Renovate config filename, so the validator cannot
@@ -30,6 +30,8 @@ jobs:
           # renovate: datasource=npm depName=renovate
           RENOVATE_VERSION: 45.3.2
         run: npx --yes --package "renovate@$RENOVATE_VERSION" -- renovate-config-validator --strict default.json
+      - name: Check soak policy
+        run: ./test/soak.sh default.json
   lint:
     name: Lint
     uses: metio/ci/.github/workflows/lint.yml@ea51f93c544bfae83c8aaa180ea6c5ff2e8da2b3 # 2026.11.29225659
