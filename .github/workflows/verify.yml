@@ -34,7 +34,7 @@ jobs:
         run: ./test/soak.sh default.json
   lint:
     name: Lint
-    uses: metio/ci/.github/workflows/lint.yml@ea51f93c544bfae83c8aaa180ea6c5ff2e8da2b3 # 2026.11.29225659
+    uses: metio/ci/.github/workflows/lint.yml@07236db4ab0856cd25373ba97f526103b3a777ba # 2026.12.18203606
   verify:
     name: Verify
     needs: [validate, lint]
