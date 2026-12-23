@@ -1,0 +1,9 @@
+;; SPDX-FileCopyrightText: The renovate-config Authors
+;; SPDX-License-Identifier: 0BSD
+
+{:members [;; renovate: datasource=golang-version depName=go
+           "go@1.27.5"
+           ;; renovate: datasource=github-releases depName=securego/gosec extractVersion=^v(?<version>.+)$
+           "gosec@2.30.0"
+           ;; renovate: datasource=go depName=golang.org/x/vuln versioning=semver extractVersion=^v(?<version>.+)$
+           "govulncheck@1.9.0"]}
