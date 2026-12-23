@@ -14,6 +14,9 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    env:
+      # renovate: datasource=npm depName=renovate
+      RENOVATE_VERSION: 45.44.5
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -26,12 +29,11 @@ jobs:
       # default.json is a preset, not a standard Renovate config filename, so the validator cannot
       # auto-discover it — pass it explicitly. --strict fails on warnings, not just hard errors.
       - name: Validate preset
-        env:
-          # renovate: datasource=npm depName=renovate
-          RENOVATE_VERSION: 45.44.5
         run: npx --yes --package "renovate@$RENOVATE_VERSION" -- renovate-config-validator --strict default.json
       - name: Check soak policy
         run: ./test/soak.sh default.json
+      - name: Check release-age policy
+        run: npx --yes --package "renovate@$RENOVATE_VERSION" -- node test/release-age.mjs default.json
   lint:
     name: Lint
     uses: metio/ci/.github/workflows/lint.yml@07236db4ab0856cd25373ba97f526103b3a777ba # 2026.12.18203606
