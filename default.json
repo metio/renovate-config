@@ -115,6 +115,12 @@
       "groupName": "github actions"
     },
     {
+      "description": "Batch every breto group member of a repository into one update. A member bump re-locks the registry (metio/toolchains commits breto.lock onto the Renovate branch from a workflow), so per-file or per-member branches would conflict with each other on that lock file, and Renovate stops rebasing a branch that carries another author's commit, so a conflicted sibling would never heal. One group gives one branch and one lock run per Renovate run; a member that fails CI holds the group, as in the ecosystem groups above.",
+      "matchManagers": ["custom.regex"],
+      "matchFileNames": ["**/@*.edn"],
+      "groupName": "breto groups"
+    },
+    {
       "description": "Pin base-image digests (docker:pinDigests) but batch container updates into ONE weekly PR instead of one per upstream rebuild — trusted bases like distroless rebuild constantly, so per-rebuild PRs would be noise.",
       "matchManagers": ["dockerfile", "docker-compose"],
       "groupName": "container base images",
