@@ -28,7 +28,7 @@ jobs:
       - name: Validate preset
         env:
           # renovate: datasource=npm depName=renovate
-          RENOVATE_VERSION: 45.39.1
+          RENOVATE_VERSION: 45.44.5
         run: npx --yes --package "renovate@$RENOVATE_VERSION" -- renovate-config-validator --strict default.json
       - name: Check soak policy
         run: ./test/soak.sh default.json
