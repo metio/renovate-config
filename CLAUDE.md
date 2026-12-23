@@ -38,6 +38,9 @@ run — there is no per-repo rollout. Treat changes here as org-wide. Current in
   docs are covered by globs in `REUSE.toml`. The `reuse.yml` workflow enforces this with `fsfe/reuse-action`.
 - **Validation:** `verify.yml` runs `renovate-config-validator --strict default.json` on every push
   and PR. Run it locally with `npx --yes --package renovate -- renovate-config-validator --strict default.json`.
+  It also runs `test/soak.sh default.json` and `test/breto-groups.sh default.json` (needs `renovate`
+  and `jq`, which `@lint` of `.breto.edn` provides, and the system `git` on PATH); run them locally the
+  same way.
   Keep the preset valid — a broken `default.json` propagates to every dependent repo.
 - **This repo dogfoods itself:** it does not need its own `renovate.json` to be useful, but if one is
   added it should `extends: ["local>metio/renovate-config"]` like everyone else.
