@@ -55,6 +55,16 @@
       "matchStrings": [
         "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)( versioning=(?<versioning>\\S+))?( extractVersion=(?<extractVersion>\\S+))?\\s+[\\w-]+?_VERSION\\s*:\\s*[\"']?(?<currentValue>.+?)[\"']?\\s"
       ]
+    },
+    {
+      "description": "Bump the members of breto group files (`@NAME.edn`) via a `;; renovate: datasource=… depName=… [versioning=…] [extractVersion=…]` comment directly above a quoted `\"name@version\"` member of the group's `:members` vector. The comment grammar is the one the Containerfile and workflow managers read. The file pattern takes only breto's `@NAME.edn` registry form, which any repository can hold through `:extra-registries`; `deps.edn`, `bb.edn` and other `.edn` files are left to the built-in managers. A member opts out of the datasource's default versioning with `versioning=`, e.g. `versioning=loose` so that a build-only bump such as `25.0.5+8` to `25.0.5+9` is proposed, which `semver-coerced` treats as equal.",
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/(^|/)@[^/]+\\.edn$/"
+      ],
+      "matchStrings": [
+        ";; renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)( versioning=(?<versioning>\\S+))?( extractVersion=(?<extractVersion>\\S+))?\\s+\"[^\"@\\s]+@(?<currentValue>[^\"\\s]+)\""
+      ]
     }
   ],
   "packageRules": [
