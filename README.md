@@ -120,7 +120,9 @@ for one package:
 
 [`verify.yml`](.github/workflows/verify.yml) runs `renovate-config-validator --strict` against
 `default.json` on every push and pull request, so a malformed preset never reaches the repositories that
-depend on it. [`reuse.yml`](.github/workflows/reuse.yml) enforces [REUSE](https://reuse.software/)
+depend on it. It then runs [`test/release-age.mjs`](test/release-age.mjs), which resolves the preset
+with the same Renovate version and checks, through Renovate's own package-rule matcher and release-age
+check, which sample updates soak and which stay pending. [`reuse.yml`](.github/workflows/reuse.yml) enforces [REUSE](https://reuse.software/)
 licensing compliance.
 
 ## License

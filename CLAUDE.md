@@ -39,5 +39,7 @@ run — there is no per-repo rollout. Treat changes here as org-wide. Current in
 - **Validation:** `verify.yml` runs `renovate-config-validator --strict default.json` on every push
   and PR. Run it locally with `npx --yes --package renovate -- renovate-config-validator --strict default.json`.
   Keep the preset valid — a broken `default.json` propagates to every dependent repo.
+  `node test/release-age.mjs` checks the release-age policy with Renovate's own matcher; run it with
+  `npx --yes --package renovate -- node test/release-age.mjs default.json`.
 - **This repo dogfoods itself:** it does not need its own `renovate.json` to be useful, but if one is
   added it should `extends: ["local>metio/renovate-config"]` like everyone else.
