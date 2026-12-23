@@ -40,7 +40,7 @@ platform-agnostic alternative that resolves through whatever platform Renovate i
   that falls behind its base branch, so the siblings of a merged PR come up to date
   on the next run.
 - **`assignees: ["sebhoss"]`** — update PRs are assigned to the maintainer.
-- **`labels: ["dependencies"]`** — every update PR is labelled, so they can be
+- **`labels: ["dependencies"]`** — every update PR is labelled, security PRs included, so they can be
   filtered/automated uniformly. Note: Renovate does **not** create labels — the
   `dependencies` label must exist in each repo (and `security`, below). Set them
   once via the GitHub org's *Repository defaults → Labels* (applies to new repos)
@@ -82,9 +82,11 @@ platform-agnostic alternative that resolves through whatever platform Renovate i
   runs so `go.sum` stays consistent and the PR merges cleanly (Go repos; a no-op
   elsewhere).
 - **`osvVulnerabilityAlerts` + `vulnerabilityAlerts`** — OSV-based vulnerability
-  detection; security-fix PRs get a `security` label and **skip the 3-day soak**
+  detection; security-fix PRs get a `security` label on top of
+  `dependencies` (`addLabels`, so the preset's `labels` stay) and **skip the 3-day soak**
   (`minimumReleaseAge: "0 days"`) and the weekly schedule (`at any time`) so
-  fixes land immediately.
+  fixes land immediately. Renovate forces these settings onto security PRs,
+  so a consuming repo's own `labels` and `addLabels` are replaced there.
 - **Comment-driven custom managers** (`customManagers`): a
   `renovate: datasource=… depName=… [versioning=…] [extractVersion=…]` comment
   makes a hand-pinned version Renovate-owned. Three places read it: the
