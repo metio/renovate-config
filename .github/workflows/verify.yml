@@ -36,6 +36,8 @@ jobs:
         run: npx --yes --package "renovate@$RENOVATE_VERSION" -- node test/release-age.mjs default.json
       - name: Check security PR labels
         run: ./test/security-labels.sh default.json
+      - name: Check documented workflows
+        run: ./test/workflows.sh .
       - name: Check breto group extraction
         run: npx --yes --package "renovate@$RENOVATE_VERSION" -- ./test/breto-groups.sh default.json
   lint:
