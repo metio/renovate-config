@@ -20,6 +20,7 @@
   "rebaseWhen": "auto",
   "schedule": ["before 6am on monday"],
   "minimumReleaseAge": "3 days",
+  "minimumReleaseAgeBehaviour": "timestamp-optional",
   "internalChecksFilter": "strict",
   "prHourlyLimit": 0,
   "prConcurrentLimit": 10,
@@ -111,7 +112,7 @@
       "schedule": ["before 6am on monday"]
     },
     {
-      "description": "Digest updates of base images (a rebuild of the same tag) skip the 3-day soak: rebuilt digests don't get yanked, and the weekly cadence above is the control. Version-tag bumps (patch, minor, major) keep the global soak, because a broken or compromised new tag is exactly what it exists to catch.",
+      "description": "Digest updates of base images (a rebuild of the same tag) skip the 3-day soak: rebuilt digests don't get yanked, and the weekly cadence above is the control. Version-tag bumps (patch, minor, major) keep the global soak where the registry reports a release time (Docker Hub), because a broken or compromised new tag is exactly what it exists to catch; tags from other registries carry no timestamp and update without a soak (see minimumReleaseAgeBehaviour).",
       "matchManagers": ["dockerfile", "docker-compose"],
       "matchUpdateTypes": ["digest", "pinDigest"],
       "minimumReleaseAge": "0 days"

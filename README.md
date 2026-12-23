@@ -56,7 +56,10 @@ platform-agnostic alternative that resolves through whatever platform Renovate i
   base images** group below collapses every base-image update into **one weekly
   PR** (`schedule: before 6am on monday`). Digest updates of the same tag skip the
   soak (`minimumReleaseAge: "0 days"`), since the weekly cadence is their control;
-  version-tag bumps keep the 3-day soak like any third-party release.
+  version-tag bumps keep the 3-day soak like any third-party release where the
+  registry reports a release time (Docker Hub); tags from other registries
+  (ghcr.io, gcr.io, quay.io, registry.k8s.io, …) carry no timestamp and update
+  without a soak.
 - **`schedule: ["before 6am on monday"]`** — third-party updates are raised once
   a week, so a burst of upstream releases becomes one round of PRs and CI runs
   instead of one per day. Security fixes and first-party metio artifacts keep
@@ -64,6 +67,12 @@ platform-agnostic alternative that resolves through whatever platform Renovate i
 - **`minimumReleaseAge: "3 days"`** with **`internalChecksFilter: "strict"`** — an
   update PR isn't even raised until the release is 3 days old, so a yanked or
   broken-but-CI-passing release is caught by the ecosystem before it auto-merges.
+  **`minimumReleaseAgeBehaviour: "timestamp-optional"`** limits the soak to
+  releases whose datasource reports a release time (npm, the Go module proxy,
+  github-releases, github-tags, Docker Hub). Container registries other than
+  Docker Hub and `git-refs`/`git-tags` digests report none, so their updates
+  pass without a soak; under Renovate's default `timestamp-required` they
+  would stay pending on the Dependency Dashboard indefinitely.
 - **`prHourlyLimit: 0` + `prConcurrentLimit: 10`** — at most ten open update PRs
   per repository. The weekly window raises them together, and the cap keeps one
   repository from occupying every runner the account has while CI clears them.
