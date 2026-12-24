@@ -50,6 +50,7 @@ const hourAgo = new Date(Date.now() - 3600 * 1000).toISOString();
 const cases = [
     ["first-party git-refs pin by URL", "regex", "git-refs", "https://github.com/metio/git-cliff-config", "digest", null, false, false],
     ["first-party submodule", "git-submodules", "git-refs", "https://github.com/metio/metio-hugo-theme.git", "digest", null, false, false],
+    ["submodule hosted outside github.com/metio", "git-submodules", "git-refs", "https://codeberg.org/metio/metio-hugo-theme.git", "digest", null, false, false],
     ["first-party image", "helm-values", "docker", "ghcr.io/metio/jaas", "minor", hourAgo, false, false],
     ["first-party github release", "regex", "github-releases", "metio/jaas", "minor", hourAgo, false, false],
     ["look-alike owner keeps the soak", "regex", "git-refs", "https://github.com/metio-fork/git-cliff-config", "digest", null, true, false, "metio/git-cliff-config"],

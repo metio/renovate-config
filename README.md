@@ -69,10 +69,12 @@ platform-agnostic alternative that resolves through whatever platform Renovate i
   broken-but-CI-passing release is caught by the ecosystem before it auto-merges.
   **`minimumReleaseAgeBehaviour: "timestamp-optional"`** limits the soak to
   releases whose datasource reports a release time (npm, the Go module proxy,
-  github-releases, github-tags, Docker Hub). Container registries other than
-  Docker Hub and `git-refs`/`git-tags` digests report none, so their updates
-  pass without a soak; under Renovate's default `timestamp-required` they
-  would stay pending on the Dependency Dashboard indefinitely.
+  github-releases, github-tags, Docker Hub, and `git-tags` for repositories on a
+  platform whose tags API Renovate reads, such as GitHub). Container registries
+  other than Docker Hub, `git-refs`, and `git-tags` on other hosts report none,
+  so their updates pass without a soak; under Renovate's default
+  `timestamp-required` they would stay pending on the Dependency Dashboard
+  indefinitely.
 - **`prHourlyLimit: 0` + `prConcurrentLimit: 10`** — at most ten open update PRs
   per repository. The weekly window raises them together, and the cap keeps one
   repository from occupying every runner the account has while CI clears them.

@@ -128,7 +128,7 @@
       "minimumReleaseAge": "0 days"
     },
     {
-      "description": "The shared metio-hugo-theme is vendored as a git submodule in the website repos. Like the other first-party metio artifacts above it is published by us, so the global 3-day minimumReleaseAge adds no supply-chain safety and only delays the theme rollout. The git-submodules manager keys on the submodule's repository URL (https://github.com/metio/metio-hugo-theme.git). The https://github.com/metio/** glob above matches the https form only, so this rule covers whatever URL form a submodule uses. Every git submodule across the metio repos is this first-party theme.",
+      "description": "The shared metio-hugo-theme is vendored as a git submodule in the website repos. Like the other first-party metio artifacts above it is published by us, so the global 3-day minimumReleaseAge adds no supply-chain safety and only delays the theme rollout. The git-submodules manager keys on the submodule's repository URL (https://github.com/metio/metio-hugo-theme.git). Renovate turns ssh URLs into https before matching, so the https://github.com/metio/** glob above matches every submodule hosted there; this rule covers submodules hosted outside github.com/metio. Every git submodule across the metio repos is this first-party theme.",
       "matchManagers": ["git-submodules"],
       "schedule": ["at any time"],
       "minimumReleaseAge": "0 days"
