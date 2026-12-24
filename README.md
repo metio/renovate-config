@@ -85,12 +85,21 @@ platform-agnostic alternative that resolves through whatever platform Renovate i
   detection; security-fix PRs get a `security` label and **skip the 3-day soak**
   (`minimumReleaseAge: "0 days"`) and the weekly schedule (`at any time`) so
   fixes land immediately.
+- **Comment-driven custom managers** (`customManagers`): a
+  `renovate: datasource=… depName=… [versioning=…] [extractVersion=…]` comment
+  makes a hand-pinned version Renovate-owned. Three places read it: the
+  `ARG`/`ENV …_VERSION=…` line below a `#` comment in a `Containerfile` or
+  `Dockerfile`, the `…_VERSION:` key below a `#` comment in a workflow's `env:`,
+  and the quoted `"name@version"` member below a `;;` comment in a breto group
+  file (`@NAME.edn`). A breto member whose rebuild-only bumps (`25.0.5+8` to
+  `25.0.5+9`) should be proposed sets `versioning=loose`.
 - **`timezone: "Europe/Berlin"`** — the dependency dashboard and schedules render
   in the maintainer's local time.
 - **Per-ecosystem grouping** (`packageRules`) — updates are grouped by language /
   tooling so each lands as a single PR: `go modules`, `java dependencies`,
   `rust crates`, `javascript dependencies`, `python dependencies`, … plus
-  `github actions`, `container base images`, and `helm charts`. Fewer PRs, and
+  `github actions`, `container base images`, `helm charts`, and `breto groups`
+  (every breto group member of a repository, so one lock run covers them). Fewer PRs, and
   fewer same-file conflicts between sibling Renovate PRs. A repo that doesn't use
   an ecosystem simply never sees that group. (Trade-off: a breaking major inside
   a group blocks that group's auto-merge until resolved — restrict a group with
@@ -122,9 +131,12 @@ for one package:
 
 [`verify.yml`](.github/workflows/verify.yml) runs `renovate-config-validator --strict` against
 `default.json` on every push and pull request, so a malformed preset never reaches the repositories that
-depend on it. It then runs [`test/release-age.mjs`](test/release-age.mjs), which resolves the preset
-with the same Renovate version and checks, through Renovate's own package-rule matcher and release-age
-check, which sample updates soak and which stay pending. [`reuse.yml`](.github/workflows/reuse.yml) enforces [REUSE](https://reuse.software/)
+depend on it. It also runs the scripts under [`test/`](test): `soak.sh` checks that only digest updates
+of container images skip the soak, `release-age.mjs` resolves the preset with the same Renovate version
+and checks through Renovate's own package-rule matcher and release-age check which sample updates soak
+and which stay pending, and `breto-groups.sh` runs a Renovate `--dry-run=extract` over a fixture to
+prove that breto group members are extracted. [`reuse.yml`](.github/workflows/reuse.yml) enforces
+[REUSE](https://reuse.software/)
 licensing compliance.
 
 ## License

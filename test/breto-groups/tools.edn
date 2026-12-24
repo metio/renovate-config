@@ -1,0 +1,6 @@
+;; SPDX-FileCopyrightText: The renovate-config Authors
+;; SPDX-License-Identifier: 0BSD
+
+;; Not a breto group file: the manager must extract nothing from it.
+{:members [;; renovate: datasource=github-releases depName=mvdan/gofumpt extractVersion=^v(?<version>.+)$
+           "gofumpt@0.12.0"]}

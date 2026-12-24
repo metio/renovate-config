@@ -1,0 +1,5 @@
+# SPDX-FileCopyrightText: The renovate-config Authors
+# SPDX-License-Identifier: 0BSD
+
+# renovate: datasource=github-releases depName=helm/helm extractVersion=^v(?<version>.+)$
+ARG HELM_VERSION=4.3.1

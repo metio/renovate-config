@@ -56,6 +56,16 @@
       "matchStrings": [
         "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)( versioning=(?<versioning>\\S+))?( extractVersion=(?<extractVersion>\\S+))?\\s+[\\w-]+?_VERSION\\s*:\\s*[\"']?(?<currentValue>.+?)[\"']?\\s"
       ]
+    },
+    {
+      "description": "Bump the members of breto group files (`@NAME.edn`) via a `;; renovate: datasource=… depName=… [versioning=…] [extractVersion=…]` comment directly above a quoted `\"name@version\"` member of the group's `:members` vector. The comment grammar is the one the Containerfile and workflow managers read. The file pattern takes only breto's `@NAME.edn` registry form, which any repository can hold through `:extra-registries`; `deps.edn`, `bb.edn` and other `.edn` files are left to the built-in managers. A member opts out of the datasource's default versioning with `versioning=`, e.g. `versioning=loose` so that a build-only bump such as `25.0.5+8` to `25.0.5+9` is proposed, which `semver-coerced` treats as equal.",
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/(^|/)@[^/]+\\.edn$/"
+      ],
+      "matchStrings": [
+        ";; renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)( versioning=(?<versioning>\\S+))?( extractVersion=(?<extractVersion>\\S+))?\\s+\"[^\"@\\s]+@(?<currentValue>[^\"\\s]+)\""
+      ]
     }
   ],
   "packageRules": [
@@ -104,6 +114,12 @@
       "description": "Group tooling updates the same way.",
       "matchManagers": ["github-actions"],
       "groupName": "github actions"
+    },
+    {
+      "description": "Batch every breto group member of a repository into one update. A member bump re-locks the registry (metio/toolchains commits breto.lock onto the Renovate branch from a workflow), so per-file or per-member branches would conflict with each other on that lock file, and Renovate stops rebasing a branch that carries another author's commit, so a conflicted sibling would never heal. One group gives one branch and one lock run per Renovate run; a member that fails CI holds the group, as in the ecosystem groups above.",
+      "matchManagers": ["custom.regex"],
+      "matchFileNames": ["**/@*.edn"],
+      "groupName": "breto groups"
     },
     {
       "description": "Pin base-image digests (docker:pinDigests) but batch container updates into ONE weekly PR instead of one per upstream rebuild — trusted bases like distroless rebuild constantly, so per-rebuild PRs would be noise.",

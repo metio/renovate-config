@@ -34,6 +34,8 @@ jobs:
         run: ./test/soak.sh default.json
       - name: Check release-age policy
         run: npx --yes --package "renovate@$RENOVATE_VERSION" -- node test/release-age.mjs default.json
+      - name: Check breto group extraction
+        run: npx --yes --package "renovate@$RENOVATE_VERSION" -- ./test/breto-groups.sh default.json
   lint:
     name: Lint
     uses: metio/ci/.github/workflows/lint.yml@07236db4ab0856cd25373ba97f526103b3a777ba # 2026.12.18203606
