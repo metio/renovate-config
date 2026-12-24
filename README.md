@@ -86,7 +86,9 @@ platform-agnostic alternative that resolves through whatever platform Renovate i
   `dependencies` (`addLabels`, so the preset's `labels` stay) and **skip the 3-day soak**
   (`minimumReleaseAge: "0 days"`) and the weekly schedule (`at any time`) so
   fixes land immediately. Renovate forces these settings onto security PRs,
-  so a consuming repo's own `labels` and `addLabels` are replaced there.
+  so a consuming repo's own `addLabels` (top-level or in `packageRules`) are
+  dropped there, while its `labels` still apply. Set
+  `vulnerabilityAlerts.addLabels` to add further labels to security PRs.
 - **Comment-driven custom managers** (`customManagers`): a
   `renovate: datasource=… depName=… [versioning=…] [extractVersion=…]` comment
   makes a hand-pinned version Renovate-owned. Three places read it: the
