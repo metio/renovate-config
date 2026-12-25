@@ -56,7 +56,10 @@ platform-agnostic alternative that resolves through whatever platform Renovate i
   base images** group below collapses every base-image update into **one weekly
   PR** (`schedule: before 6am on monday`). Digest updates of the same tag skip the
   soak (`minimumReleaseAge: "0 days"`), since the weekly cadence is their control;
-  version-tag bumps keep the 3-day soak like any third-party release.
+  version-tag bumps keep the 3-day soak like any third-party release where the
+  registry reports a release time (Docker Hub); tags from other registries
+  (ghcr.io, gcr.io, quay.io, registry.k8s.io, …) carry no timestamp and update
+  without a soak.
 - **`schedule: ["before 6am on monday"]`** — third-party updates are raised once
   a week, so a burst of upstream releases becomes one round of PRs and CI runs
   instead of one per day. Security fixes and first-party metio artifacts keep
@@ -64,6 +67,14 @@ platform-agnostic alternative that resolves through whatever platform Renovate i
 - **`minimumReleaseAge: "3 days"`** with **`internalChecksFilter: "strict"`** — an
   update PR isn't even raised until the release is 3 days old, so a yanked or
   broken-but-CI-passing release is caught by the ecosystem before it auto-merges.
+  **`minimumReleaseAgeBehaviour: "timestamp-optional"`** limits the soak to
+  releases whose datasource reports a release time (npm, the Go module proxy,
+  github-releases, github-tags, Docker Hub, and `git-tags` for repositories on a
+  platform whose tags API Renovate reads, such as GitHub). Container registries
+  other than Docker Hub, `git-refs`, and `git-tags` on other hosts report none,
+  so their updates pass without a soak; under Renovate's default
+  `timestamp-required` they would stay pending on the Dependency Dashboard
+  indefinitely.
 - **`prHourlyLimit: 0` + `prConcurrentLimit: 10`** — at most ten open update PRs
   per repository. The weekly window raises them together, and the cap keeps one
   repository from occupying every runner the account has while CI clears them.
@@ -120,9 +131,12 @@ for one package:
 
 [`verify.yml`](.github/workflows/verify.yml) runs `renovate-config-validator --strict` against
 `default.json` on every push and pull request, so a malformed preset never reaches the repositories that
-depend on it. It also runs the scripts under [`test/`](test): `soak.sh` checks the release-age
-policy, and `breto-groups.sh` runs a Renovate `--dry-run=extract` over a fixture to prove that breto
-group members are extracted. [`reuse.yml`](.github/workflows/reuse.yml) enforces [REUSE](https://reuse.software/)
+depend on it. It also runs the scripts under [`test/`](test): `soak.sh` checks that only digest updates
+of container images skip the soak, `release-age.mjs` resolves the preset with the same Renovate version
+and checks through Renovate's own package-rule matcher and release-age check which sample updates soak
+and which stay pending, and `breto-groups.sh` runs a Renovate `--dry-run=extract` over a fixture to
+prove that breto group members are extracted. [`reuse.yml`](.github/workflows/reuse.yml) enforces
+[REUSE](https://reuse.software/)
 licensing compliance.
 
 ## License

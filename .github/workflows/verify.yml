@@ -32,6 +32,8 @@ jobs:
         run: npx --yes --package "renovate@$RENOVATE_VERSION" -- renovate-config-validator --strict default.json
       - name: Check soak policy
         run: ./test/soak.sh default.json
+      - name: Check release-age policy
+        run: npx --yes --package "renovate@$RENOVATE_VERSION" -- node test/release-age.mjs default.json
       - name: Check breto group extraction
         run: npx --yes --package "renovate@$RENOVATE_VERSION" -- ./test/breto-groups.sh default.json
   lint:

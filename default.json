@@ -20,6 +20,7 @@
   "rebaseWhen": "auto",
   "schedule": ["before 6am on monday"],
   "minimumReleaseAge": "3 days",
+  "minimumReleaseAgeBehaviour": "timestamp-optional",
   "internalChecksFilter": "strict",
   "prHourlyLimit": 0,
   "prConcurrentLimit": 10,
@@ -127,7 +128,7 @@
       "schedule": ["before 6am on monday"]
     },
     {
-      "description": "Digest updates of base images (a rebuild of the same tag) skip the 3-day soak: rebuilt digests don't get yanked, and the weekly cadence above is the control. Version-tag bumps (patch, minor, major) keep the global soak, because a broken or compromised new tag is exactly what it exists to catch.",
+      "description": "Digest updates of base images (a rebuild of the same tag) skip the 3-day soak: rebuilt digests don't get yanked, and the weekly cadence above is the control. Version-tag bumps (patch, minor, major) keep the global soak where the registry reports a release time (Docker Hub), because a broken or compromised new tag is exactly what it exists to catch; tags from other registries carry no timestamp and update without a soak (see minimumReleaseAgeBehaviour).",
       "matchManagers": ["dockerfile", "docker-compose"],
       "matchUpdateTypes": ["digest", "pinDigest"],
       "minimumReleaseAge": "0 days"
@@ -137,13 +138,13 @@
       "groupName": "helm charts"
     },
     {
-      "description": "First-party metio artifacts carry no supply-chain soak: we publish them ourselves, so the minimumReleaseAge that protects against yanked/compromised third-party releases adds no safety and only delays our own release cascade (a controller image must bump the chart's appVersion, which gates the chart release, which gates the e2e smoke tests). This covers two naming forms: the ghcr.io/metio/* images and OCI charts (docker datasource), AND the github-releases entries the helm-charts repo tracks for chart appVersions (depName metio/<repo>, no ghcr.io prefix) — the latter is deliberate because the controller release pushes the image before it creates the git tag, so the chart bump follows the tag. Overriding to 0 days lets a freshly published metio dependency update — and automerge — on the next run.",
-      "matchPackageNames": ["ghcr.io/metio/**", "metio/**"],
+      "description": "First-party metio artifacts carry no supply-chain soak: we publish them ourselves, so the minimumReleaseAge that protects against yanked/compromised third-party releases adds no safety and only delays our own release cascade (a controller image must bump the chart's appVersion, which gates the chart release, which gates the e2e smoke tests). This covers three naming forms, since matchPackageNames reads only packageName: the ghcr.io/metio/* images and OCI charts (docker datasource), the git-refs pins whose packageName is the repository URL (https://github.com/metio/<repo>), AND the github-releases entries the helm-charts repo tracks for chart appVersions (depName metio/<repo>, no ghcr.io prefix) — the latter is deliberate because the controller release pushes the image before it creates the git tag, so the chart bump follows the tag. Overriding to 0 days lets a freshly published metio dependency update — and automerge — on the next run.",
+      "matchPackageNames": ["ghcr.io/metio/**", "metio/**", "https://github.com/metio/**"],
       "schedule": ["at any time"],
       "minimumReleaseAge": "0 days"
     },
     {
-      "description": "The shared metio-hugo-theme is vendored as a git submodule in the website repos. Like the other first-party metio artifacts above it is published by us, so the global 3-day minimumReleaseAge adds no supply-chain safety and only delays the theme rollout. The git-submodules manager keys on the submodule's repository URL (https://github.com/metio/metio-hugo-theme.git), which the metio/** glob above cannot match, so override it here. Every git submodule across the metio repos is this first-party theme.",
+      "description": "The shared metio-hugo-theme is vendored as a git submodule in the website repos. Like the other first-party metio artifacts above it is published by us, so the global 3-day minimumReleaseAge adds no supply-chain safety and only delays the theme rollout. The git-submodules manager keys on the submodule's repository URL (https://github.com/metio/metio-hugo-theme.git). Renovate turns ssh URLs into https before matching, so the https://github.com/metio/** glob above matches every submodule hosted there; this rule covers submodules hosted outside github.com/metio. Every git submodule across the metio repos is this first-party theme.",
       "matchManagers": ["git-submodules"],
       "schedule": ["at any time"],
       "minimumReleaseAge": "0 days"
