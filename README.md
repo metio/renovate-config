@@ -40,7 +40,7 @@ platform-agnostic alternative that resolves through whatever platform Renovate i
   that falls behind its base branch, so the siblings of a merged PR come up to date
   on the next run.
 - **`assignees: ["sebhoss"]`** — update PRs are assigned to the maintainer.
-- **`labels: ["dependencies"]`** — every update PR is labelled, so they can be
+- **`labels: ["dependencies"]`** — every update PR is labelled, security PRs included, so they can be
   filtered/automated uniformly. Note: Renovate does **not** create labels — the
   `dependencies` label must exist in each repo (and `security`, below). Set them
   once via the GitHub org's *Repository defaults → Labels* (applies to new repos)
@@ -82,9 +82,13 @@ platform-agnostic alternative that resolves through whatever platform Renovate i
   runs so `go.sum` stays consistent and the PR merges cleanly (Go repos; a no-op
   elsewhere).
 - **`osvVulnerabilityAlerts` + `vulnerabilityAlerts`** — OSV-based vulnerability
-  detection; security-fix PRs get a `security` label and **skip the 3-day soak**
+  detection; security-fix PRs get a `security` label on top of
+  `dependencies` (`addLabels`, so the preset's `labels` stay) and **skip the 3-day soak**
   (`minimumReleaseAge: "0 days"`) and the weekly schedule (`at any time`) so
-  fixes land immediately.
+  fixes land immediately. Renovate forces these settings onto security PRs,
+  so a consuming repo's own `addLabels` (top-level or in `packageRules`) are
+  dropped there, while its `labels` still apply. Set
+  `vulnerabilityAlerts.addLabels` to add further labels to security PRs.
 - **Comment-driven custom managers** (`customManagers`): a
   `renovate: datasource=… depName=… [versioning=…] [extractVersion=…]` comment
   makes a hand-pinned version Renovate-owned. Three places read it: the
@@ -134,10 +138,11 @@ for one package:
 depend on it. It also runs the scripts under [`test/`](test): `soak.sh` checks that only digest updates
 of container images skip the soak, `release-age.mjs` resolves the preset with the same Renovate version
 and checks through Renovate's own package-rule matcher and release-age check which sample updates soak
-and which stay pending, and `breto-groups.sh` runs a Renovate `--dry-run=extract` over a fixture to
-prove that breto group members are extracted. [`reuse.yml`](.github/workflows/reuse.yml) enforces
-[REUSE](https://reuse.software/)
-licensing compliance.
+and which stay pending, `security-labels.sh` checks the labels of security PRs, `workflows.sh` that every
+workflow named in the docs exists, and `breto-groups.sh` runs a Renovate `--dry-run=extract` over a
+fixture to prove that breto group members are extracted. [REUSE](https://reuse.software/) licensing
+compliance is enforced by the `reuse` job of [`baseline.yml`](.github/workflows/baseline.yml), which calls
+the reusable baseline workflow of metio/ci and runs `reuse lint`.
 
 ## License
 
