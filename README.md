@@ -134,8 +134,8 @@ for one package:
 ## Validation
 
 [`verify.yml`](.github/workflows/verify.yml) runs `renovate-config-validator --strict` against
-`default.json` on every push and pull request, so a malformed preset never reaches the repositories that
-depend on it. It also runs the scripts under [`test/`](test): `soak.sh` checks that only digest updates
+`default.json` for every change in the merge queue, so a malformed preset never reaches the repositories
+that depend on it. The same job runs the scripts under [`test/`](test): `soak.sh` checks that only digest updates
 of container images skip the soak, `release-age.mjs` resolves the preset with the same Renovate version
 and checks through Renovate's own package-rule matcher and release-age check which sample updates soak
 and which stay pending, `security-labels.sh` checks the labels of security PRs, `workflows.sh` that every
@@ -143,6 +143,9 @@ workflow named in the docs exists, and `breto-groups.sh` runs a Renovate `--dry-
 fixture to prove that breto group members are extracted. [REUSE](https://reuse.software/) licensing
 compliance is enforced by the `reuse` job of [`baseline.yml`](.github/workflows/baseline.yml), which calls
 the reusable baseline workflow of metio/ci and runs `reuse lint`.
+
+A pull request runs only the lint and baseline checks, so run the validator and the scripts locally before
+pushing.
 
 ## License
 
