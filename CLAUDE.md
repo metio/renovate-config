@@ -37,8 +37,9 @@ run — there is no per-repo rollout. Treat changes here as org-wide. Current in
   carry these inline as `#` comments; files that cannot carry comments (`default.json`) and the Markdown
   docs are covered by globs in `REUSE.toml`. The `reuse` job of `baseline.yml`, which calls
   the reusable baseline workflow of metio/ci, enforces this with `reuse lint`.
-- **Validation:** `verify.yml` runs `renovate-config-validator --strict default.json` on every push
-  and PR. Run it locally with `npx --yes --package renovate -- renovate-config-validator --strict default.json`.
+- **Validation:** `verify.yml` runs `renovate-config-validator --strict default.json` only in the
+  merge group; on a PR the job is skipped, which `Verify` counts as passed. Run it locally before a push
+  with `npx --yes --package renovate -- renovate-config-validator --strict default.json`.
   It also runs `test/soak.sh default.json`, `test/security-labels.sh default.json`, `test/workflows.sh .`
   and `test/breto-groups.sh default.json` (needs `renovate` and `jq`, which `@lint` of `.breto.edn`
   provides, and the system `git` on PATH); run them locally the same way.
